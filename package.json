@@ -1,0 +1,17 @@
+{
+  "name": "classnova-mobile-automation",
+  "version": "1.0.0",
+  "main": "index.js",
+"scripts": {
+  "test:attendance": "node tests/attendance.e2e.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "oracledb": "^26.0.0",
+    "webdriverio": "^9.32.0"
+  }
+}
