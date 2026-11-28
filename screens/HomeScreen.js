@@ -1,25 +1,23 @@
 class HomeScreen {
-  // Selectors
+  // Uses contains() to match React Native tab labels like "Attendance, tab, 2 of 4"
   get attendanceTab() {
-    return $('~Attendance');
+    return $('//*[contains(@content-desc, "Attendance") or contains(@text, "Attendance")]');
   }
 
   get homeworkTab() {
-    return $('~Homework');
+    return $('//*[contains(@content-desc, "Homework") or contains(@text, "Homework")]');
   }
 
   get profileTab() {
-    return $('~Profile');
+    return $('//*[contains(@content-desc, "Profile") or contains(@text, "Profile")]');
   }
 
   // Actions
   async openAttendance() {
-    await this.attendanceTab.waitForDisplayed({ timeout: 10000 });
+    console.log('Searching for Attendance tab on screen...');
+    await this.attendanceTab.waitForDisplayed({ timeout: 12000 });
+    console.log('Attendance tab found! Tapping...');
     await this.attendanceTab.click();
-  }
-
-  async isAttendanceTabVisible() {
-    return await this.attendanceTab.isDisplayed();
   }
 }
 

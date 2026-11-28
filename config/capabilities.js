@@ -11,6 +11,7 @@ module.exports = {
     'appium:udid': 'R5GL6407AHD',
     'appium:appPackage': 'com.vednova.classnova',
     'appium:appActivity': 'com.vednova.classnova.MainActivity',
+    'appium:appWaitActivity': '*',
     'appium:noReset': true,
     'appium:newCommandTimeout': 3600
   }
