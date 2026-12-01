@@ -4,7 +4,9 @@
   "main": "index.js",
 "scripts": {
     "test:attendance": "node tests/attendance.e2e.js",
-    "test:navigation": "node tests/navigation.e2e.js"
+    "test:navigation": "node tests/navigation.e2e.js",
+    "test:db": "node tests/attendance_db_verify.e2e.js",
+    "test:all": "node tests/attendance.e2e.js && node tests/navigation.e2e.js && node tests/attendance_db_verify.e2e.js"
   },
   "keywords": [],
   "author": "",

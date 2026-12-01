@@ -1,7 +1,7 @@
 node_modules/
-.env
 *.log
 package-lock.json
 allure-results/
 allure-report/
 .DS_Store
+config.bat
