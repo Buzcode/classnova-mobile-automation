@@ -1,23 +1,48 @@
 class HomeScreen {
-  // Uses contains() to match React Native tab labels like "Attendance, tab, 2 of 4"
+  // Selectors for bottom navigation tabs
+  get homeTab() {
+    return $('~Home');
+  }
+
   get attendanceTab() {
-    return $('//*[contains(@content-desc, "Attendance") or contains(@text, "Attendance")]');
+    return $('~Attendance');
   }
 
   get homeworkTab() {
-    return $('//*[contains(@content-desc, "Homework") or contains(@text, "Homework")]');
+    return $('~Homework');
   }
 
   get profileTab() {
-    return $('//*[contains(@content-desc, "Profile") or contains(@text, "Profile")]');
+    return $('~Profile');
   }
 
-  // Actions
+  // Navigation Actions
+  async openHome() {
+    console.log('[Action] Tapping Home tab...');
+    await this.homeTab.waitForDisplayed({ timeout: 10000 });
+    await this.homeTab.click();
+    await driver.pause(1500);
+  }
+
   async openAttendance() {
-    console.log('Searching for Attendance tab on screen...');
-    await this.attendanceTab.waitForDisplayed({ timeout: 12000 });
-    console.log('Attendance tab found! Tapping...');
+    console.log('[Action] Tapping Attendance tab...');
+    await this.attendanceTab.waitForDisplayed({ timeout: 10000 });
     await this.attendanceTab.click();
+    await driver.pause(1500);
+  }
+
+  async openHomework() {
+    console.log('[Action] Tapping Homework tab...');
+    await this.homeworkTab.waitForDisplayed({ timeout: 10000 });
+    await this.homeworkTab.click();
+    await driver.pause(1500);
+  }
+
+  async openProfile() {
+    console.log('[Action] Tapping Profile tab...');
+    await this.profileTab.waitForDisplayed({ timeout: 10000 });
+    await this.profileTab.click();
+    await driver.pause(1500);
   }
 }
 

@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
 "scripts": {
-  "test:attendance": "node tests/attendance.e2e.js"
-},
+    "test:attendance": "node tests/attendance.e2e.js",
+    "test:navigation": "node tests/navigation.e2e.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
