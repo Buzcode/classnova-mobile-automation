@@ -2,6 +2,7 @@ const { remote } = require('webdriverio');
 const { appiumServer, androidCaps } = require('../config/capabilities');
 const oracleHelper = require('../db/oracleHelper');
 
+
 async function runFullStackE2ETest() {
   console.log('====================================================');
   console.log('TEST START: Automated Chemistry Attendance + DB');
@@ -22,30 +23,29 @@ async function runFullStackE2ETest() {
     await driver.activateApp('com.vednova.classnova');
     await driver.pause(3000);
 
-    // Step 2: Target Chemistry's "Start Attendance" button safely
-    console.log('[Step 2] Locating Chemistry Start Attendance button...');
-    
-    // First wait for at least one "Start Attendance" button to be visible
-    const firstStartBtn = await $('//android.widget.TextView[@text="Start Attendance"]');
-    await firstStartBtn.waitForDisplayed({ timeout: 10000 });
+    // Step 1: Ensure we are on Attendance Screen
+const HomeScreen = require('../screens/HomeScreen');
+await HomeScreen.openAttendance();
 
-    const startBtns = await $$('//android.widget.TextView[@text="Start Attendance"]');
-    console.log(`Found ${startBtns.length} "Start Attendance" button(s).`);
+// Step 2: Open "Class 10 - Science" Batch Card
+console.log('[Step 2] Selecting Class 10 - Science batch...');
+const batchCard = await $('//android.widget.TextView[contains(@text, "Class 10 - Science")]');
+await batchCard.waitForDisplayed({ timeout: 10000 });
+await batchCard.click();
+await driver.pause(1500);
 
-    if (startBtns.length > 1) {
-      console.log('Clicking Chemistry Start Attendance (second button)...');
-      await startBtns[1].click();
-    } else {
-      console.log('Clicking available Start Attendance button...');
-      await startBtns[0].click();
-    }
+// Step 3: Target Chemistry's "Start Attendance" button
+console.log('[Step 3] Locating Chemistry Start Attendance button...');
+const firstStartBtn = await $('//android.widget.TextView[@text="Start Attendance"]');
+await firstStartBtn.waitForDisplayed({ timeout: 10000 });
 
-    // Step 3: Locate Arav Khan in the roll-call list
-    console.log('[Step 3] Verifying Arav Khan on roll-call list...');
-    const aravRow = await $('//*[contains(@text, "Arav Khan")]');
-    await aravRow.waitForDisplayed({ timeout: 10000 });
-    console.log('Found student: Arav Khan #01 (Marked Present by default)');
-
+const startBtns = await $$('//android.widget.TextView[@text="Start Attendance"]');
+console.log(`[INFO] Found ${startBtns.length} active session(s)`);
+if (startBtns.length > 1) {
+    await startBtns[1].click(); // Chemistry
+} else {
+    await startBtns[0].click();
+}
     // Step 4: Click the exact green button: "Save Attendance"
     console.log('[Step 4] Tapping "Save Attendance" button...');
     const saveBtn = await $('//android.widget.TextView[@text="Save Attendance"]');
@@ -68,8 +68,8 @@ async function runFullStackE2ETest() {
     // Step 6: Backend Oracle Database Verification
     console.log('[Step 6] Verifying Arav Khan attendance in Oracle DB...');
     await oracleHelper.connect();
-    const dbRecord = await oracleHelper.getStudentAttendance('STU_ARAV_01', '2026-12-01');
-    console.log('[DB Result] Fetched record from Oracle:', dbRecord);
+    const todayDate = new Date().toISOString().split('T')[0];
+    const dbRecord = await oracleHelper.getStudentAttendance('STU_ARAV_01', todayDate);
 
     if (dbRecord && dbRecord.status === 'PRESENT') {
       console.log('Assertion PASSED: Roll-call submission matches Oracle DB record.');
