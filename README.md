@@ -1,6 +1,3 @@
-Press **Ctrl + A** in your `README.md` file in VS Code to select all existing text, delete it, and paste this entire box:
-
-```markdown
 # ClassNova Mobile Automation Framework (E2E & Backend Verification)
 
 An enterprise-grade Mobile Test Automation framework built for **ClassNova**—an institute and coaching management application built on React Native. 
