@@ -23,7 +23,7 @@ This framework drives automated UI interactions on physical Android tablet hardw
 | Parameter | Configuration |
 | :--- | :--- |
 | **Platform** | Android 14 (Physical Device) |
-| **Device Model** | Samsung Galaxy Tab A9+ |
+| **Device Model** | Samsung Galaxy Tab S10 lite |
 | **UDID** | `R5GL6407AHD` |
 | **Automation Name** | `UiAutomator2` |
 | **Target App Package** | `com.vednova.classnova` |
