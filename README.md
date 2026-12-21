@@ -1,4 +1,4 @@
-[![ClassNova Mobile Automation CI](https://github.com/Buzcode/classnova-mobile-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/Buzcode/classnova-mobile-automation/actions/workflows/ci.yml)
+[![ClassNova Mobile Automation CI](https://github.com/Buzcode/classnova-mobile-automation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Buzcode/classnova-mobile-automation/actions/workflows/ci.yml)
 
 # ClassNova Mobile Automation Framework (E2E & Backend Verification)
 
