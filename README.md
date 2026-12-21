@@ -1,3 +1,5 @@
+[![ClassNova Mobile Automation CI](https://github.com/Buzcode/classnova-mobile-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/Buzcode/classnova-mobile-automation/actions/workflows/ci.yml)
+
 # ClassNova Mobile Automation Framework (E2E & Backend Verification)
 
 An enterprise-grade Mobile Test Automation framework built for **ClassNova**—an institute and coaching management application built on React Native. 
